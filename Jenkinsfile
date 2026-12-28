@@ -41,6 +41,24 @@ stage('Docker Hub Push') {
         }
     }
 }
+stage('Deploy') {
+    steps {
+        script {
+            def status = bat(
+                returnStatus: true,
+                script: 'docker rm -f employeeapi-container'
+            )
+
+            if (status != 0) {
+                echo 'No existing container to remove.'
+            }
+        }
+
+        bat 'docker pull nagarajugadiboyina/employeeapi:latest'
+
+        bat 'docker run -d --restart unless-stopped --name employeeapi-container -p 8082:8080 nagarajugadiboyina/employeeapi:latest'
+    }
+}
 
     }
 }
