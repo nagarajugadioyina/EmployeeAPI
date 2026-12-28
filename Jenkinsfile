@@ -22,6 +22,11 @@ pipeline {
                 bat 'docker ps'
             }
         }
+        stage('Docker Build') {
+    steps {
+        bat 'docker build -t nagarajugadiboyina/employeeapi:latest .'
+    }
+}
 
     }
 }
