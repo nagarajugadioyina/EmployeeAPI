@@ -73,4 +73,11 @@ public class EmployeeController {
 
         return removed ? "Employee deleted successfully" : "Employee not found";
     }
+    @GetMapping("/message")
+    public String getMessage() {
+        return "Welcome to Employee Management System";
+    }
+    
 }
+
+
