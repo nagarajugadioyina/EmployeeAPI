@@ -11,8 +11,15 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building EmployeeAPI project...'
+                echo 'Building EmployeeAPI...'
                 bat 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Docker Check') {
+            steps {
+                bat 'docker --version'
+                bat 'docker ps'
             }
         }
 
