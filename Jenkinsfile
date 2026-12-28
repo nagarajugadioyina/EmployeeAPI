@@ -28,5 +28,19 @@ pipeline {
     }
 }
 
+stage('Docker Hub Push') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-creds',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+            bat 'docker push nagarajugadiboyina/employeeapi:latest'
+            bat 'docker logout'
+        }
+    }
+}
+
     }
 }
