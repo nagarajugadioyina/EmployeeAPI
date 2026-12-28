@@ -35,7 +35,7 @@ stage('Docker Hub Push') {
             usernameVariable: 'DOCKER_USER',
             passwordVariable: 'DOCKER_PASS'
         )]) {
-            bat 'powershell -NoProfile -NonInteractive -Command "$env:DOCKER_PASS | docker login --username $env:DOCKER_USER --password-stdin"'
+            bat 'echo %DOCKER_PASS%| docker login --username %DOCKER_USER% --password-stdin'
             bat 'docker push nagarajugadiboyina/employeeapi:latest'
             bat 'docker logout'
         }
